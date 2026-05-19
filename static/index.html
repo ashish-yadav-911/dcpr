@@ -66,6 +66,39 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
 .fsi-display { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; padding: 1rem; background: #f0f4ff; border-radius: 8px; }
 .fsi-value { font-size: 2rem; font-weight: 700; color: #4a6cf7; }
 .fsi-label { font-size: 0.85rem; color: #666; }
+/* FSI breakdown grid */
+.fsi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.fsi-card { padding: 1rem; border-radius: 10px; text-align: center; }
+.fsi-card.base { background: linear-gradient(135deg, #e8f0fe, #d2e3fc); border: 1px solid #a8c7fa; }
+.fsi-card.fungible { background: linear-gradient(135deg, #e6f4ea, #ceead6); border: 1px solid #81c995; }
+.fsi-card.gov { background: linear-gradient(135deg, #fef7e0, #feefc3); border: 1px solid #fdd663; }
+.fsi-card.tdr { background: linear-gradient(135deg, #f3e8fd, #e8d5f5); border: 1px solid #c58af9; }
+.fsi-card.total { background: linear-gradient(135deg, #e8eaed, #dadce0); border: 2px solid #5f6368; }
+.fsi-card-value { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem; }
+.fsi-card.base .fsi-card-value { color: #1967d2; }
+.fsi-card.fungible .fsi-card-value { color: #137333; }
+.fsi-card.gov .fsi-card-value { color: #b06000; }
+.fsi-card.tdr .fsi-card-value { color: #7627bb; }
+.fsi-card.total .fsi-card-value { color: #202124; }
+.fsi-card-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #555; margin-bottom: 0.25rem; }
+.fsi-card-reg { font-size: 0.65rem; color: #888; }
+.fsi-card-remarks { font-size: 0.6rem; color: #999; margin-top: 0.35rem; font-style: italic; }
+/* Legends */
+.legend-section { margin: 1.25rem 0 0.5rem; padding: 0.75rem 1rem; background: #fafafa; border-radius: 8px; border: 1px solid #e8e8e8; }
+.legend-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-bottom: 0.5rem; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.legend-item { display: flex; align-items: center; gap: 0.35rem; font-size: 0.7rem; color: #555; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.legend-dot.base { background: #a8c7fa; border: 1px solid #1967d2; }
+.legend-dot.fungible { background: #81c995; border: 1px solid #137333; }
+.legend-dot.gov { background: #fdd663; border: 1px solid #b06000; }
+.legend-dot.tdr { background: #c58af9; border: 1px solid #7627bb; }
+.legend-dot.total { background: #dadce0; border: 1px solid #5f6368; }
+.legend-dot.applies { background: #d1fae5; border: 1px solid #065f46; }
+.legend-dot.not-applies { background: #f1f5f9; border: 1px solid #94a3b8; }
+.legend-dot.always { background: #dbeafe; border: 1px solid #1e40af; }
+.legend-dot.triggered { background: #fef3c7; border: 1px solid #92400e; }
+.legend-dot.warning { background: #fef3c7; border: 1px solid #b45309; }
 
 /* Summary */
 .summary-text { padding: 0.75rem; background: #fafafa; border-left: 3px solid #4a6cf7; border-radius: 0 6px 6px 0; margin: 0.75rem 0; font-size: 0.9rem; }
@@ -377,12 +410,69 @@ function renderResults(data) {
   }
   html += '</div>';
 
-  // FSI display
+  // FSI breakdown display (3 cards + total)
+  const fb = data.fsiBreakdown;
+  if (fb) {
+    html += '<div class="fsi-grid">';
+    if (fb.baseFSI) {
+      html += '<div class="fsi-card base"><div class="fsi-card-label">Base FSI</div>';
+      html += '<div class="fsi-card-value">' + (fb.baseFSI.value || '—') + '</div>';
+      html += '<div class="fsi-card-reg">' + escapeHtml(fb.baseFSI.regulation || '') + '</div>';
+      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.baseFSI.remarks || '') + '</div></div>';
+    }
+    if (fb.fungibleFSI) {
+      html += '<div class="fsi-card fungible"><div class="fsi-card-label">Fungible FSI</div>';
+      html += '<div class="fsi-card-value">' + (fb.fungibleFSI.value || '—') + '</div>';
+      html += '<div class="fsi-card-reg">' + escapeHtml(fb.fungibleFSI.regulation || '') + '</div>';
+      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.fungibleFSI.remarks || '') + '</div></div>';
+    }
+    if (fb.govFSI && fb.govFSI.value) {
+      html += '<div class="fsi-card gov"><div class="fsi-card-label">Govt / Additional FSI</div>';
+      html += '<div class="fsi-card-value">' + fb.govFSI.value + '</div>';
+      html += '<div class="fsi-card-reg">' + escapeHtml(fb.govFSI.regulation || '') + '</div>';
+      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.govFSI.remarks || '') + '</div></div>';
+    }
+    if (fb.tdrCeiling && fb.tdrCeiling.value) {
+      html += '<div class="fsi-card tdr"><div class="fsi-card-label">TDR Ceiling</div>';
+      html += '<div class="fsi-card-value">' + fb.tdrCeiling.value + '</div>';
+      html += '<div class="fsi-card-reg">' + escapeHtml(fb.tdrCeiling.regulation || '') + '</div>';
+      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.tdrCeiling.remarks || '') + '</div></div>';
+    }
+    if (fb.totalPermissible) {
+      html += '<div class="fsi-card total"><div class="fsi-card-label">Total Permissible</div>';
+      html += '<div class="fsi-card-value">' + fb.totalPermissible + '</div>';
+      html += '<div class="fsi-card-reg">All components combined</div></div>';
+    }
+    html += '</div>';
+  }
+  // FSI Legend
+  if (fb) {
+    html += '<div class="legend-section"><div class="legend-title">FSI Components</div><div class="legend-row">';
+    html += '<div class="legend-item"><div class="legend-dot base"></div>Base FSI — Reg 30(A) Table 12</div>';
+    html += '<div class="legend-item"><div class="legend-dot fungible"></div>Fungible FSI — Reg 31(3)</div>';
+    html += '<div class="legend-item"><div class="legend-dot gov"></div>Govt / Additional FSI — Table 12 Col 5</div>';
+    html += '<div class="legend-item"><div class="legend-dot tdr"></div>TDR Ceiling — Reg 32</div>';
+    html += '<div class="legend-item"><div class="legend-dot total"></div>Total Permissible</div>';
+    html += '</div></div>';
+  }
+
+  // Regulation Legend
+  html += '<div class="legend-section"><div class="legend-title">Regulation Status</div><div class="legend-row">';
+  html += '<div class="legend-item"><div class="legend-dot applies"></div>Applies to this property</div>';
+  html += '<div class="legend-item"><div class="legend-dot not-applies"></div>Does not apply</div>';
+  html += '<div class="legend-item"><div class="legend-dot always"></div>Always mandatory</div>';
+  html += '<div class="legend-item"><div class="legend-dot triggered"></div>Reg 33 triggered (exclusive)</div>';
+  html += '<div class="legend-item"><div class="legend-dot warning"></div>Warning / missing data</div>';
+  html += '</div></div>';
+
+  // Fallback: old single FSI if fsiBreakdown not present
   let fsiVal = null;
-  if (data.layer2Reg33 && data.layer2Reg33.triggered && data.layer2Reg33.fsi) {
-    fsiVal = data.layer2Reg33.fsi;
-  } else if (data.layer2Base && data.layer2Base.length > 0 && data.layer2Base[0].totalPermissible) {
-    fsiVal = data.layer2Base[0].totalPermissible;
+  if (!fb) {
+    if (data.layer2Reg33 && data.layer2Reg33.triggered && data.layer2Reg33.fsi) {
+      fsiVal = data.layer2Reg33.fsi;
+    } else if (data.layer2Base && data.layer2Base.length > 0 && data.layer2Base[0].totalPermissible) {
+      fsiVal = data.layer2Base[0].totalPermissible;
+    }
   }
   if (fsiVal !== null) {
     html += '<div class="fsi-display"><div><div class="fsi-value">' + fsiVal + '</div><div class="fsi-label">Permissible FSI</div></div>';

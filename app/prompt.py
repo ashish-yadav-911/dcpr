@@ -358,6 +358,34 @@ Respond ONLY with a valid JSON object (no markdown, no preamble):
     {"regulation": "Reg 15", "title": "Inclusive Housing", "applies": true/false, "reason": "...", "effect": "..."},
     {"regulation": "Reg 17", "title": "DP Reservation", "applies": true/false, "reason": "...", "effect": "..."}
   ],
+  "fsiBreakdown": {
+    "baseFSI": {
+      "value": <number>,
+      "regulation": "Reg 30(A) Table 12",
+      "formula": "DCPR 2034 Table 12 for <location>, road <width>m",
+      "remarks": "DCPR 2034 Table 2 separate for City & Suburbs"
+    },
+    "fungibleFSI": {
+      "value": <number>,
+      "regulation": "Reg 31(3)",
+      "pct": "35% (residential) or 50% (commercial)",
+      "freeComponent": "Last approved BUA x 35% — applicable for all rehab",
+      "paidComponent": "New base FSI area x 35% @ premium as per regulation",
+      "remarks": "DCPR 2034 Reg 31(3), Rehab Fungible Free & Sale Fungible Paid"
+    },
+    "govFSI": {
+      "value": <number or null>,
+      "regulation": "Reg 30(A) Table 12 Col 5",
+      "formula": "Additional FSI on payment of premium at 50% of ASR land rate",
+      "remarks": "Page 113 of DCPR, Table 12 (Govt FSI = Additional FSI on payment of Premium). Separate for City & Suburbs"
+    },
+    "tdrCeiling": {
+      "value": <number or null>,
+      "regulation": "Reg 32",
+      "remarks": "Max TDR loadable per Table 12 Col 6. Suburbs only (Island City = generating zone)."
+    },
+    "totalPermissible": <number>
+  },
   "layer2Base": [
     {"regulation": "Reg 30(A) Table 12", "title": "Base FSI", "applies": true, "baseFSI": <n>, "additionalFSI": <n>, "tdrCeiling": <n>, "totalPermissible": <n>, "reason": "..."},
     {"regulation": "Reg 31(3)", "title": "Fungible Compensatory FSI", "applies": true, "fungiblePct": "35% or 50%", "reason": "..."},

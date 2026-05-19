@@ -341,11 +341,30 @@ class Reg33Result(BaseModel):
     checkedAndRejected: list[dict] = []
 
 
+class FSIComponent(BaseModel):
+    value: float | None = None
+    regulation: str | None = None
+    formula: str | None = None
+    remarks: str | None = None
+    pct: str | None = None
+    freeComponent: str | None = None
+    paidComponent: str | None = None
+
+
+class FSIBreakdown(BaseModel):
+    baseFSI: FSIComponent | None = None
+    fungibleFSI: FSIComponent | None = None
+    govFSI: FSIComponent | None = None
+    tdrCeiling: FSIComponent | None = None
+    totalPermissible: float | None = None
+
+
 class RegulationAnalysis(BaseModel):
     """Full 3-layer regulation analysis output."""
     summary: str
     netPlotArea: float | None = None
     layer1: list[RegulationItem]
+    fsiBreakdown: FSIBreakdown | None = None
     layer2Base: list[Layer2Base]
     layer2Reg33: Reg33Result
     layer3: list[RegulationItem]
