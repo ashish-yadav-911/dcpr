@@ -68,13 +68,13 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
 .fsi-label { font-size: 0.85rem; color: #666; }
 /* FSI breakdown grid */
 .fsi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
-.fsi-card { padding: 1rem; border-radius: 10px; text-align: center; }
+.fsi-card { padding: 0.6rem 0.75rem; border-radius: 8px; text-align: center; }
 .fsi-card.base { background: linear-gradient(135deg, #e8f0fe, #d2e3fc); border: 1px solid #a8c7fa; }
 .fsi-card.fungible { background: linear-gradient(135deg, #e6f4ea, #ceead6); border: 1px solid #81c995; }
 .fsi-card.gov { background: linear-gradient(135deg, #fef7e0, #feefc3); border: 1px solid #fdd663; }
 .fsi-card.tdr { background: linear-gradient(135deg, #f3e8fd, #e8d5f5); border: 1px solid #c58af9; }
 .fsi-card.total { background: linear-gradient(135deg, #e8eaed, #dadce0); border: 2px solid #5f6368; }
-.fsi-card-value { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem; }
+.fsi-card-value { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.1rem; }
 .fsi-card.base .fsi-card-value { color: #1967d2; }
 .fsi-card.fungible .fsi-card-value { color: #137333; }
 .fsi-card.gov .fsi-card-value { color: #b06000; }
@@ -417,26 +417,26 @@ function renderResults(data) {
     if (fb.baseFSI) {
       html += '<div class="fsi-card base"><div class="fsi-card-label">Base FSI</div>';
       html += '<div class="fsi-card-value">' + (fb.baseFSI.value || '—') + '</div>';
-      html += '<div class="fsi-card-reg">' + escapeHtml(fb.baseFSI.regulation || '') + '</div>';
-      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.baseFSI.remarks || '') + '</div></div>';
+      
+      html += '</div>';
     }
     if (fb.fungibleFSI) {
       html += '<div class="fsi-card fungible"><div class="fsi-card-label">Fungible FSI</div>';
       html += '<div class="fsi-card-value">' + (fb.fungibleFSI.value || '—') + '</div>';
-      html += '<div class="fsi-card-reg">' + escapeHtml(fb.fungibleFSI.regulation || '') + '</div>';
-      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.fungibleFSI.remarks || '') + '</div></div>';
+      
+      html += '</div>';
     }
     if (fb.govFSI && fb.govFSI.value) {
       html += '<div class="fsi-card gov"><div class="fsi-card-label">Govt / Additional FSI</div>';
       html += '<div class="fsi-card-value">' + fb.govFSI.value + '</div>';
-      html += '<div class="fsi-card-reg">' + escapeHtml(fb.govFSI.regulation || '') + '</div>';
-      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.govFSI.remarks || '') + '</div></div>';
+      
+      html += '</div>';
     }
     if (fb.tdrCeiling && fb.tdrCeiling.value) {
       html += '<div class="fsi-card tdr"><div class="fsi-card-label">TDR Ceiling</div>';
       html += '<div class="fsi-card-value">' + fb.tdrCeiling.value + '</div>';
-      html += '<div class="fsi-card-reg">' + escapeHtml(fb.tdrCeiling.regulation || '') + '</div>';
-      html += '<div class="fsi-card-remarks">' + escapeHtml(fb.tdrCeiling.remarks || '') + '</div></div>';
+      
+      html += '</div>';
     }
     if (fb.totalPermissible) {
       html += '<div class="fsi-card total"><div class="fsi-card-label">Total Permissible</div>';
@@ -510,7 +510,7 @@ function renderResults(data) {
     html += '<div class="reg-item"><div class="reg-name">' + escapeHtml(r.regulation) + ' — ' + escapeHtml(r.title || '') + '</div>';
     html += '<div class="reg-reason">' + escapeHtml(r.reason || '') + '</div>';
     if (r.baseFSI != null) html += '<div class="reg-effect">Base: ' + r.baseFSI + ' | Additional: ' + (r.additionalFSI || '—') + ' | TDR: ' + (r.tdrCeiling || '—') + ' | Total: ' + (r.totalPermissible || '—') + '</div>';
-    if (r.fungiblePct) html += '<div class="reg-effect">Fungible: ' + escapeHtml(r.fungiblePct) + '</div>';
+    if (r.fungiblePct) html += '<div class="reg-effect">Fungible: 35% always — (Base + Govt + TDR) × 35%</div>';
     html += '</div>';
   }
   html += '</div></div>';

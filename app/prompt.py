@@ -84,9 +84,9 @@ REG 30(A) TABLE 12 — Base FSI (ALWAYS applies to every plot)
   NOTE: Additional FSI = premium at 50% of ASR land rate. TDR ceiling per road width column 6.
 
 REG 31(3) — Fungible Compensatory FSI (ALWAYS available as optional top-up)
-  Residential: up to 35% additional FSI over base/Reg33 FSI, on payment of premium.
-  Commercial: up to 50% additional FSI over base/Reg33 FSI, on payment of premium.
+  Formula: (Base FSI + Govt/Additional FSI + TDR FSI) × 35% on payment of premium.
   For redevelopment under 33(7),(7A),(8),(9),(9B),(20),(10) excluding clause 3.11: free of cost on rehab component.
+  NOTE: Fungible is ALWAYS 35%. There is no 50% provision in DCPR 2034.
 
 REG 32 — TDR (available if TDR certificates exist + suburban plot)
   Island City: generally cannot receive TDR (generating zone only).
@@ -368,9 +368,9 @@ Respond ONLY with a valid JSON object (no markdown, no preamble):
     "fungibleFSI": {
       "value": <number>,
       "regulation": "Reg 31(3)",
-      "pct": "35% (residential) or 50% (commercial)",
-      "freeComponent": "Last approved BUA x 35% — applicable for all rehab",
-      "paidComponent": "New base FSI area x 35% @ premium as per regulation",
+      "pct": "35% always — (Base FSI + Govt FSI + TDR) × 35%",
+      "freeComponent": "Last approved BUA × 35% (free for rehab component)",
+      "paidComponent": "(Base + Govt + TDR) × 35% @ premium for sale component",
       "remarks": "DCPR 2034 Reg 31(3), Rehab Fungible Free & Sale Fungible Paid"
     },
     "govFSI": {
@@ -388,7 +388,7 @@ Respond ONLY with a valid JSON object (no markdown, no preamble):
   },
   "layer2Base": [
     {"regulation": "Reg 30(A) Table 12", "title": "Base FSI", "applies": true, "baseFSI": <n>, "additionalFSI": <n>, "tdrCeiling": <n>, "totalPermissible": <n>, "reason": "..."},
-    {"regulation": "Reg 31(3)", "title": "Fungible Compensatory FSI", "applies": true, "fungiblePct": "35% or 50%", "reason": "..."},
+    {"regulation": "Reg 31(3)", "title": "Fungible Compensatory FSI", "applies": true, "fungiblePct": "35% always", "reason": "..."},
     {"regulation": "Reg 32", "title": "TDR", "applies": true/false, "reason": "..."}
   ],
   "layer2Reg33": {
