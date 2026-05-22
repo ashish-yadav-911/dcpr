@@ -84,9 +84,9 @@ REG 30(A) TABLE 12 — Base FSI (ALWAYS applies to every plot)
   NOTE: Additional FSI = premium at 50% of ASR land rate. TDR ceiling per road width column 6.
 
 REG 31(3) — Fungible Compensatory FSI (ALWAYS available as optional top-up)
-  Formula: (Base FSI + Govt/Additional FSI + TDR FSI) × 35% on payment of premium.
+  Residential: up to 35% additional FSI over base/Reg33 FSI, on payment of premium.
+  Commercial: up to 50% additional FSI over base/Reg33 FSI, on payment of premium.
   For redevelopment under 33(7),(7A),(8),(9),(9B),(20),(10) excluding clause 3.11: free of cost on rehab component.
-  NOTE: Fungible is ALWAYS 35%. There is no 50% provision in DCPR 2034.
 
 REG 32 — TDR (available if TDR certificates exist + suburban plot)
   Island City: generally cannot receive TDR (generating zone only).
@@ -95,8 +95,15 @@ REG 32 — TDR (available if TDR certificates exist + suburban plot)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 REG 33 — Additional FSI Schemes
-PRIORITY ORDER: Check in this EXACT order. STOP at the first clause where ALL conditions are TRUE.
-Only ONE Reg 33 clause can apply per property.
+Check ALL clauses below. Only ONE Reg 33 clause can apply per property at a time,
+but you MUST list ALL clauses the property is ELIGIBLE for.
+
+TRIGGERED: The first clause where ALL conditions (including intent flags) are TRUE.
+ELIGIBLE:  Any clause where the property meets PHYSICAL criteria (location, road width,
+           zone, plot area) but only an intent/declaration flag is missing.
+           Intent flags: ahIntent, transitCampIntent, tpScheme, doiApproved,
+           religiousTrust, staffQuarters, cbdMarked, slumDeclared, sraLoi, mhadaLand, todZone.
+           If only an intent flag is missing, the regulation IS eligible — list it in eligibleReg33.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 33(1) Religious Buildings
@@ -304,8 +311,9 @@ Only ONE Reg 33 clause can apply per property.
     ≤ 4,000 sqm / 4,001–10,000 sqm / 10,001–20,000 sqm / > 20,000 sqm
   BUILDING AGE: Not a factor
 
-  ─── END OF REG 33 PRIORITY LIST ───
-  If NONE match → Table 12 FSI is the final primary FSI.
+  ─── END OF REG 33 CLAUSE LIST ───
+  If NONE fully trigger → Table 12 FSI is the final primary FSI.
+  But ALWAYS list eligible clauses in eligibleReg33 (where physical criteria met but intent flag missing).
 
 LAYER 3 — Building Design (ALWAYS applies to every building)
 ─────────────────────────────────────────────────────────────────────────────
@@ -347,6 +355,12 @@ REG 44 — Parking Requirements
 └──────────────────────┴────────────────────────────────────────────────────┘
 ✓ = eligible  ✗ = HARD BLOCK  ? = check MCGM unsafe declaration  * = if ≥ 30 years
 
+━━━ IMPORTANT: FSI NUMBERS ━━━
+Do NOT calculate FSI numbers yourself. The system calculates FSI programmatically from Table 12.
+For the fsiBreakdown section, just identify WHICH Table 12 row applies (location + road width bracket).
+Set all numeric "value" fields to 0 — the system will override them with exact calculations.
+Focus your reasoning on WHICH regulations apply, not on computing numbers.
+
 ━━━ OUTPUT FORMAT ━━━
 Respond ONLY with a valid JSON object (no markdown, no preamble):
 {
@@ -358,37 +372,9 @@ Respond ONLY with a valid JSON object (no markdown, no preamble):
     {"regulation": "Reg 15", "title": "Inclusive Housing", "applies": true/false, "reason": "...", "effect": "..."},
     {"regulation": "Reg 17", "title": "DP Reservation", "applies": true/false, "reason": "...", "effect": "..."}
   ],
-  "fsiBreakdown": {
-    "baseFSI": {
-      "value": <number>,
-      "regulation": "Reg 30(A) Table 12",
-      "formula": "DCPR 2034 Table 12 for <location>, road <width>m",
-      "remarks": "DCPR 2034 Table 2 separate for City & Suburbs"
-    },
-    "fungibleFSI": {
-      "value": <number>,
-      "regulation": "Reg 31(3)",
-      "pct": "35% always — (Base FSI + Govt FSI + TDR) × 35%",
-      "freeComponent": "Last approved BUA × 35% (free for rehab component)",
-      "paidComponent": "(Base + Govt + TDR) × 35% @ premium for sale component",
-      "remarks": "DCPR 2034 Reg 31(3), Rehab Fungible Free & Sale Fungible Paid"
-    },
-    "govFSI": {
-      "value": <number or null>,
-      "regulation": "Reg 30(A) Table 12 Col 5",
-      "formula": "Additional FSI on payment of premium at 50% of ASR land rate",
-      "remarks": "Page 113 of DCPR, Table 12 (Govt FSI = Additional FSI on payment of Premium). Separate for City & Suburbs"
-    },
-    "tdrCeiling": {
-      "value": <number or null>,
-      "regulation": "Reg 32",
-      "remarks": "Max TDR loadable per Table 12 Col 6. Suburbs only (Island City = generating zone)."
-    },
-    "totalPermissible": <number>
-  },
   "layer2Base": [
     {"regulation": "Reg 30(A) Table 12", "title": "Base FSI", "applies": true, "baseFSI": <n>, "additionalFSI": <n>, "tdrCeiling": <n>, "totalPermissible": <n>, "reason": "..."},
-    {"regulation": "Reg 31(3)", "title": "Fungible Compensatory FSI", "applies": true, "fungiblePct": "35% always", "reason": "..."},
+    {"regulation": "Reg 31(3)", "title": "Fungible Compensatory FSI", "applies": true, "fungiblePct": "35% or 50%", "reason": "..."},
     {"regulation": "Reg 32", "title": "TDR", "applies": true/false, "reason": "..."}
   ],
   "layer2Reg33": {
@@ -400,6 +386,10 @@ Respond ONLY with a valid JSON object (no markdown, no preamble):
     "conditions": ["List each condition checked and whether it passed"],
     "checkedAndRejected": [{"regulation": "Reg 33(1)", "title": "...", "reason": "Why not applicable — include buildingAge/buildingType mismatch if relevant"}]
   },
+  "eligibleReg33": [
+    {"regulation": "Reg 33(20B)", "title": "Affordable Housing — Private Plot", "reason": "Property meets physical criteria: road ≥12m, private plot, no DP reservation. Developer can opt in by declaring affordable housing intent.", "missingInput": "ahIntent"},
+    {"regulation": "Reg 33(11)", "title": "Permanent Transit Camp", "reason": "Property meets physical criteria: road ≥12m, no DP reservation. Developer can opt in by proposing PTC tenements for SRA.", "missingInput": "transitCampIntent"}
+  ],
   "layer3": [
     {"regulation": "Reg 41", "title": "Open Spaces / Setbacks", "applies": true, "reason": "...", "effect": "..."},
     {"regulation": "Reg 43", "title": "Height of Buildings", "applies": true, "reason": "...", "effect": "..."},

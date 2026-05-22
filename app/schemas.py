@@ -359,6 +359,14 @@ class FSIBreakdown(BaseModel):
     totalPermissible: float | None = None
 
 
+class EligibleReg33Item(BaseModel):
+    """A Reg 33 clause the property is physically eligible for."""
+    regulation: str
+    title: str
+    reason: str
+    missingInput: str | None = None  # The intent flag needed to fully activate
+
+
 class RegulationAnalysis(BaseModel):
     """Full 3-layer regulation analysis output."""
     summary: str
@@ -367,6 +375,7 @@ class RegulationAnalysis(BaseModel):
     fsiBreakdown: FSIBreakdown | None = None
     layer2Base: list[Layer2Base]
     layer2Reg33: Reg33Result
+    eligibleReg33: list[EligibleReg33Item] = []
     layer3: list[RegulationItem]
     missingData: list[str] = []
     warnings: list[str] = []

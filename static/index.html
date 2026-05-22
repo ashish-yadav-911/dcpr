@@ -61,50 +61,30 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
 .badge-amber { background: #fff3e0; color: #b36b00; }
 .badge-red { background: #fde8e8; color: #c0392b; }
 .badge-blue { background: #e8f0fe; color: #1a56db; }
+.badge-purple { background: #f3e8ff; color: #7c3aed; }
 
-/* FSI display */
-.fsi-display { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; padding: 1rem; background: #f0f4ff; border-radius: 8px; }
-.fsi-value { font-size: 2rem; font-weight: 700; color: #4a6cf7; }
-.fsi-label { font-size: 0.85rem; color: #666; }
-/* FSI breakdown grid */
-.fsi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
-.fsi-card { padding: 0.6rem 0.75rem; border-radius: 8px; text-align: center; }
-.fsi-card.base { background: linear-gradient(135deg, #e8f0fe, #d2e3fc); border: 1px solid #a8c7fa; }
-.fsi-card.fungible { background: linear-gradient(135deg, #e6f4ea, #ceead6); border: 1px solid #81c995; }
-.fsi-card.gov { background: linear-gradient(135deg, #fef7e0, #feefc3); border: 1px solid #fdd663; }
-.fsi-card.tdr { background: linear-gradient(135deg, #f3e8fd, #e8d5f5); border: 1px solid #c58af9; }
-.fsi-card.total { background: linear-gradient(135deg, #e8eaed, #dadce0); border: 2px solid #5f6368; }
-.fsi-card-value { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.1rem; }
-.fsi-card.base .fsi-card-value { color: #1967d2; }
-.fsi-card.fungible .fsi-card-value { color: #137333; }
-.fsi-card.gov .fsi-card-value { color: #b06000; }
-.fsi-card.tdr .fsi-card-value { color: #7627bb; }
-.fsi-card.total .fsi-card-value { color: #202124; }
-.fsi-card-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #555; margin-bottom: 0.25rem; }
-.fsi-card-reg { font-size: 0.65rem; color: #888; }
-.fsi-card-remarks { font-size: 0.6rem; color: #999; margin-top: 0.35rem; font-style: italic; }
-/* Legends */
-.legend-section { margin: 1.25rem 0 0.5rem; padding: 0.75rem 1rem; background: #fafafa; border-radius: 8px; border: 1px solid #e8e8e8; }
-.legend-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-bottom: 0.5rem; }
-.legend-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.legend-item { display: flex; align-items: center; gap: 0.35rem; font-size: 0.7rem; color: #555; }
-.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
-.legend-dot.base { background: #a8c7fa; border: 1px solid #1967d2; }
-.legend-dot.fungible { background: #81c995; border: 1px solid #137333; }
-.legend-dot.gov { background: #fdd663; border: 1px solid #b06000; }
-.legend-dot.tdr { background: #c58af9; border: 1px solid #7627bb; }
-.legend-dot.total { background: #dadce0; border: 1px solid #5f6368; }
-.legend-dot.applies { background: #d1fae5; border: 1px solid #065f46; }
-.legend-dot.not-applies { background: #f1f5f9; border: 1px solid #94a3b8; }
-.legend-dot.always { background: #dbeafe; border: 1px solid #1e40af; }
-.legend-dot.triggered { background: #fef3c7; border: 1px solid #92400e; }
-.legend-dot.warning { background: #fef3c7; border: 1px solid #b45309; }
+/* FSI Cards */
+.fsi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.75rem 0; }
+.fsi-card { border-radius: 8px; padding: 0.6rem 0.75rem; text-align: center; }
+.fsi-card-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
+.fsi-card-value { font-size: 1.5rem; font-weight: 700; margin-top: 0.1rem; }
+.fsi-card-base { background: #dbeafe; color: #1e40af; }
+.fsi-card-fungible { background: #dcfce7; color: #166534; }
+.fsi-card-govt { background: #fef9c3; color: #854d0e; }
+.fsi-card-tdr { background: #f3e8ff; color: #7c3aed; }
+.fsi-card-total { background: #f0fdf4; color: #166534; border: 2px solid #86efac; grid-column: 1 / -1; }
+.fsi-card-total .fsi-card-value { font-size: 1.75rem; }
+.fsi-card-total .fsi-card-sub { font-size: 0.7rem; color: #666; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.75rem; margin: 0.5rem 0; }
+.legend-item { display: flex; align-items: center; gap: 0.3rem; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 
 /* Summary */
 .summary-text { padding: 0.75rem; background: #fafafa; border-left: 3px solid #4a6cf7; border-radius: 0 6px 6px 0; margin: 0.75rem 0; font-size: 0.9rem; }
 
 /* Accordion */
-.accordion { margin-top: 0.75rem; }
 .accordion-item { border: 1px solid #eee; border-radius: 6px; margin-bottom: 0.5rem; overflow: hidden; }
 .accordion-header { padding: 0.65rem 0.85rem; background: #fafafa; cursor: pointer; display: flex; justify-content: space-between;
   align-items: center; font-size: 0.9rem; font-weight: 500; user-select: none; }
@@ -267,6 +247,12 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
           <div class="checkbox-row"><input type="checkbox" id="demolished"><label for="demolished">Demolished</label></div>
           <div class="checkbox-row"><input type="checkbox" id="tdrAvailable"><label for="tdrAvailable">TDR Available</label></div>
           <div class="checkbox-row"><input type="checkbox" id="ahIntent"><label for="ahIntent">Affordable Housing Intent</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="transitCampIntent"><label for="transitCampIntent">Transit Camp Intent</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="tpScheme"><label for="tpScheme">TP Scheme Area</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="doiApproved"><label for="doiApproved">DOI Approved (IT/ITES)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="religiousTrust"><label for="religiousTrust">Religious Trust</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="cbdMarked"><label for="cbdMarked">CBD Marked</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="slumDeclared"><label for="slumDeclared">Slum Declared</label></div>
         </div>
       </div>
     </div>
@@ -308,34 +294,32 @@ function toggleAccordion(el) {
 
 function buildPayload() {
   const payload = {};
-  // Required text/select fields
   const requiredSelects = ['propertyType', 'location', 'zone', 'buildingAge'];
   for (const id of requiredSelects) {
     const v = document.getElementById(id).value;
     if (v) payload[id] = v;
   }
-  // Required numbers
   for (const id of ['plotSqm', 'roadWidth']) {
     const v = document.getElementById(id).value;
     if (v) payload[id] = parseFloat(v);
   }
-  // Optional select
   const bt = document.getElementById('buildingType').value;
   if (bt) payload.buildingType = bt;
   const ot = document.getElementById('ownerType').value;
   if (ot) payload.ownerType = ot;
   const dp = document.getElementById('dpReservation').value;
   if (dp) payload.dpReservation = dp;
-  // Optional number
   const cp = document.getElementById('consentPercentage').value;
   if (cp) payload.consentPercentage = parseFloat(cp);
-  // Optional text
   const ward = document.getElementById('ward').value.trim();
   if (ward) payload.ward = ward;
   // Checkboxes — only include if checked
-  const checks = ['dpRoad','cessed','mcgmUnsafe','sraLoi','mhadaLand','todZone','cluster','demolished','tdrAvailable','ahIntent'];
+  const checks = ['dpRoad','cessed','mcgmUnsafe','sraLoi','mhadaLand','todZone','cluster',
+                   'demolished','tdrAvailable','ahIntent','transitCampIntent','tpScheme',
+                   'doiApproved','religiousTrust','cbdMarked','slumDeclared'];
   for (const id of checks) {
-    if (document.getElementById(id).checked) payload[id] = true;
+    const el = document.getElementById(id);
+    if (el && el.checked) payload[id] = true;
   }
   return payload;
 }
@@ -393,7 +377,7 @@ function renderResults(data) {
 
   let html = '';
 
-  // Applicable regulations badges
+  // ── Applicable Regulations Badges ──
   html += '<h2 style="font-size:1.1rem;font-weight:600;color:#1a1a2e;margin-bottom:0.75rem;">Applicable Regulations</h2>';
   html += '<div style="display:flex;flex-wrap:wrap;gap:0.25rem;">';
   for (const r of data.layer1 || []) {
@@ -403,100 +387,74 @@ function renderResults(data) {
     if (r.applies) html += '<span class="badge badge-blue">' + escapeHtml(r.regulation) + '</span>';
   }
   if (data.layer2Reg33 && data.layer2Reg33.triggered && data.layer2Reg33.regulation) {
-    html += '<span class="badge badge-green" style="font-size:0.9rem;">' + escapeHtml(data.layer2Reg33.regulation) + '</span>';
+    html += '<span class="badge badge-amber">' + escapeHtml(data.layer2Reg33.regulation) + '</span>';
+  }
+  // Eligible Reg 33 badges (purple = eligible if developer opts in)
+  for (const r of data.eligibleReg33 || []) {
+    html += '<span class="badge badge-purple" title="Eligible — ' + escapeHtml(r.reason || '') + '">' + escapeHtml(r.regulation) + '</span>';
   }
   for (const r of data.layer3 || []) {
     if (r.applies) html += '<span class="badge badge-gray">' + escapeHtml(r.regulation) + '</span>';
   }
   html += '</div>';
 
-  // FSI breakdown display (3 cards + total)
+  // ── FSI Breakdown Cards ──
   const fb = data.fsiBreakdown;
   if (fb) {
     html += '<div class="fsi-grid">';
-    if (fb.baseFSI) {
-      html += '<div class="fsi-card base"><div class="fsi-card-label">Base FSI</div>';
-      html += '<div class="fsi-card-value">' + (fb.baseFSI.value || '—') + '</div>';
-      
-      html += '</div>';
+    if (fb.baseFSI && fb.baseFSI.value != null) {
+      html += '<div class="fsi-card fsi-card-base"><div class="fsi-card-label">Base FSI</div><div class="fsi-card-value">' + fb.baseFSI.value + '</div></div>';
     }
-    if (fb.fungibleFSI) {
-      html += '<div class="fsi-card fungible"><div class="fsi-card-label">Fungible FSI</div>';
-      html += '<div class="fsi-card-value">' + (fb.fungibleFSI.value || '—') + '</div>';
-      
-      html += '</div>';
+    if (fb.fungibleFSI && fb.fungibleFSI.value != null) {
+      html += '<div class="fsi-card fsi-card-fungible"><div class="fsi-card-label">Fungible FSI</div><div class="fsi-card-value">' + fb.fungibleFSI.value + '</div></div>';
     }
-    if (fb.govFSI && fb.govFSI.value) {
-      html += '<div class="fsi-card gov"><div class="fsi-card-label">Govt / Additional FSI</div>';
-      html += '<div class="fsi-card-value">' + fb.govFSI.value + '</div>';
-      
-      html += '</div>';
+    if (fb.govFSI && fb.govFSI.value != null) {
+      html += '<div class="fsi-card fsi-card-govt"><div class="fsi-card-label">Govt / Additional FSI</div><div class="fsi-card-value">' + fb.govFSI.value + '</div></div>';
     }
-    if (fb.tdrCeiling && fb.tdrCeiling.value) {
-      html += '<div class="fsi-card tdr"><div class="fsi-card-label">TDR Ceiling</div>';
-      html += '<div class="fsi-card-value">' + fb.tdrCeiling.value + '</div>';
-      
-      html += '</div>';
+    if (fb.tdrCeiling && fb.tdrCeiling.value != null) {
+      html += '<div class="fsi-card fsi-card-tdr"><div class="fsi-card-label">TDR Ceiling</div><div class="fsi-card-value">' + fb.tdrCeiling.value + '</div></div>';
     }
-    if (fb.totalPermissible) {
-      html += '<div class="fsi-card total"><div class="fsi-card-label">Total Permissible</div>';
-      html += '<div class="fsi-card-value">' + fb.totalPermissible + '</div>';
-      html += '<div class="fsi-card-reg">All components combined</div></div>';
+    if (fb.totalPermissible != null) {
+      html += '<div class="fsi-card fsi-card-total"><div class="fsi-card-label">Total Permissible</div><div class="fsi-card-value">' + fb.totalPermissible + '</div><div class="fsi-card-sub">All components combined</div></div>';
     }
     html += '</div>';
-  }
-  // FSI Legend
-  if (fb) {
-    html += '<div class="legend-section"><div class="legend-title">FSI Components</div><div class="legend-row">';
-    html += '<div class="legend-item"><div class="legend-dot base"></div>Base FSI — Reg 30(A) Table 12</div>';
-    html += '<div class="legend-item"><div class="legend-dot fungible"></div>Fungible FSI — Reg 31(3)</div>';
-    html += '<div class="legend-item"><div class="legend-dot gov"></div>Govt / Additional FSI — Table 12 Col 5</div>';
-    html += '<div class="legend-item"><div class="legend-dot tdr"></div>TDR Ceiling — Reg 32</div>';
-    html += '<div class="legend-item"><div class="legend-dot total"></div>Total Permissible</div>';
+
+    // FSI Components Legend
+    html += '<div style="margin-top:0.25rem;"><strong style="font-size:0.8rem;">FSI COMPONENTS</strong>';
+    html += '<div class="legend">';
+    html += '<div class="legend-item"><span class="legend-dot" style="background:#93c5fd;"></span> Base FSI — Reg 30(A) Table 12</div>';
+    html += '<div class="legend-item"><span class="legend-dot" style="background:#86efac;"></span> Fungible FSI — Reg 31(3)</div>';
+    html += '<div class="legend-item"><span class="legend-dot" style="background:#fde68a;"></span> Govt/Additional FSI — Table 12 Col 5</div>';
+    html += '<div class="legend-item"><span class="legend-dot" style="background:#c4b5fd;"></span> TDR Ceiling — Reg 32</div>';
+    html += '<div class="legend-item"><span class="legend-dot" style="background:#bbf7d0;border:1px solid #86efac;"></span> Total Permissible</div>';
     html += '</div></div>';
   }
 
-  // Regulation Legend
-  html += '<div class="legend-section"><div class="legend-title">Regulation Status</div><div class="legend-row">';
-  html += '<div class="legend-item"><div class="legend-dot applies"></div>Applies to this property</div>';
-  html += '<div class="legend-item"><div class="legend-dot not-applies"></div>Does not apply</div>';
-  html += '<div class="legend-item"><div class="legend-dot always"></div>Always mandatory</div>';
-  html += '<div class="legend-item"><div class="legend-dot triggered"></div>Reg 33 triggered (exclusive)</div>';
-  html += '<div class="legend-item"><div class="legend-dot warning"></div>Warning / missing data</div>';
+  // Regulation Status Legend
+  html += '<div style="margin-top:0.5rem;"><strong style="font-size:0.8rem;">REGULATION STATUS</strong>';
+  html += '<div class="legend">';
+  html += '<div class="legend-item"><span class="legend-dot" style="background:#e6f9e8;border:1px solid #1a7a2e;"></span> Applies to this property</div>';
+  html += '<div class="legend-item"><span class="legend-dot" style="background:#e8f0fe;border:1px solid #1a56db;"></span> Base FSI regulation</div>';
+  html += '<div class="legend-item"><span class="legend-dot" style="background:#fff3e0;border:1px solid #b36b00;"></span> Reg 33 triggered (exclusive)</div>';
+  html += '<div class="legend-item"><span class="legend-dot" style="background:#f3e8ff;border:1px solid #7c3aed;"></span> Reg 33 eligible (opt-in)</div>';
+  html += '<div class="legend-item"><span class="legend-dot" style="background:#f0f0f0;border:1px solid #666;"></span> Always mandatory</div>';
   html += '</div></div>';
-
-  // Fallback: old single FSI if fsiBreakdown not present
-  let fsiVal = null;
-  if (!fb) {
-    if (data.layer2Reg33 && data.layer2Reg33.triggered && data.layer2Reg33.fsi) {
-      fsiVal = data.layer2Reg33.fsi;
-    } else if (data.layer2Base && data.layer2Base.length > 0 && data.layer2Base[0].totalPermissible) {
-      fsiVal = data.layer2Base[0].totalPermissible;
-    }
-  }
-  if (fsiVal !== null) {
-    html += '<div class="fsi-display"><div><div class="fsi-value">' + fsiVal + '</div><div class="fsi-label">Permissible FSI</div></div>';
-    if (data.layer2Reg33 && data.layer2Reg33.triggered) {
-      html += '<div style="font-size:0.85rem;color:#555;">Under ' + escapeHtml(data.layer2Reg33.regulation || '') + '</div>';
-    }
-    html += '</div>';
-  }
 
   // Summary
   if (data.summary) {
     html += '<div class="summary-text">' + escapeHtml(data.summary) + '</div>';
   }
 
-  // Detailed Analysis accordion sections
+  // ── Detailed Analysis (collapsible) ──
   html += '<div style="margin-top:1.25rem;">';
   html += '<h2 style="font-size:1rem;font-weight:600;color:#1a1a2e;margin-bottom:0.5rem;cursor:pointer;" onclick="document.getElementById(\'detailSection\').style.display=document.getElementById(\'detailSection\').style.display===\'none\'?\'block\':\'none\'">Detailed Analysis <span style="font-size:0.8rem;color:#4a6cf7;">click to expand</span></h2>';
   html += '<div id="detailSection" style="display:none;">';
 
   // Layer 1
-  html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 1 — Site Checks</span><span class="arrow">▼</span></div>';
+  html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 1 — Site Checks</span><span class="arrow">&#9660;</span></div>';
   html += '<div class="accordion-body">';
   for (const r of data.layer1 || []) {
-    html += '<div class="reg-item"><div class="reg-name">' + (r.applies ? '✅' : '❌') + ' ' + escapeHtml(r.regulation) + ' — ' + escapeHtml(r.title || '') + '</div>';
+    html += '<div class="reg-item"><div class="reg-name">' + (r.applies ? '&#9989;' : '&#10060;') + ' ' + escapeHtml(r.regulation) + ' — ' + escapeHtml(r.title || '') + '</div>';
     html += '<div class="reg-reason">' + escapeHtml(r.reason || '') + '</div>';
     if (r.effect) html += '<div class="reg-effect">' + escapeHtml(r.effect) + '</div>';
     html += '</div>';
@@ -504,13 +462,13 @@ function renderResults(data) {
   html += '</div></div>';
 
   // Layer 2 Base
-  html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 2 — Base FSI (Table 12)</span><span class="arrow">▼</span></div>';
+  html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 2 — Base FSI (Table 12)</span><span class="arrow">&#9660;</span></div>';
   html += '<div class="accordion-body">';
   for (const r of data.layer2Base || []) {
     html += '<div class="reg-item"><div class="reg-name">' + escapeHtml(r.regulation) + ' — ' + escapeHtml(r.title || '') + '</div>';
     html += '<div class="reg-reason">' + escapeHtml(r.reason || '') + '</div>';
     if (r.baseFSI != null) html += '<div class="reg-effect">Base: ' + r.baseFSI + ' | Additional: ' + (r.additionalFSI || '—') + ' | TDR: ' + (r.tdrCeiling || '—') + ' | Total: ' + (r.totalPermissible || '—') + '</div>';
-    if (r.fungiblePct) html += '<div class="reg-effect">Fungible: 35% always — (Base + Govt + TDR) × 35%</div>';
+    if (r.fungiblePct) html += '<div class="reg-effect">Fungible: ' + escapeHtml(r.fungiblePct) + '</div>';
     html += '</div>';
   }
   html += '</div></div>';
@@ -518,21 +476,32 @@ function renderResults(data) {
   // Layer 2 Reg 33
   if (data.layer2Reg33) {
     const r33 = data.layer2Reg33;
-    html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 2 — Reg 33 Analysis</span><span class="arrow">▼</span></div>';
+    html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 2 — Reg 33 Analysis</span><span class="arrow">&#9660;</span></div>';
     html += '<div class="accordion-body">';
     if (r33.triggered) {
-      html += '<div class="reg-item"><div class="reg-name" style="color:#1a7a2e;">✅ ' + escapeHtml(r33.regulation || '') + ' — ' + escapeHtml(r33.title || '') + '</div>';
+      html += '<div class="reg-item"><div class="reg-name" style="color:#1a7a2e;">&#9989; ' + escapeHtml(r33.regulation || '') + ' — ' + escapeHtml(r33.title || '') + '</div>';
       html += '<div class="reg-reason">' + escapeHtml(r33.reason || '') + '</div>';
       if (r33.fsi) html += '<div class="reg-effect">FSI: ' + r33.fsi + '</div>';
       if (r33.conditions && r33.conditions.length) {
         html += '<div style="margin-top:0.5rem;font-size:0.82rem;">';
-        for (const c of r33.conditions) html += '<div>• ' + escapeHtml(c) + '</div>';
+        for (const c of r33.conditions) html += '<div>&#8226; ' + escapeHtml(c) + '</div>';
         html += '</div>';
       }
       html += '</div>';
     } else {
-      html += '<div class="reg-item"><div class="reg-name">❌ No Reg 33 triggered</div>';
+      html += '<div class="reg-item"><div class="reg-name">&#10060; No Reg 33 triggered</div>';
       html += '<div class="reg-reason">' + escapeHtml(r33.reason || '') + '</div></div>';
+    }
+    // Eligible Reg 33 section
+    if (data.eligibleReg33 && data.eligibleReg33.length) {
+      html += '<div style="margin-top:0.75rem;"><strong style="font-size:0.85rem;color:#7c3aed;">Eligible Reg 33 (developer can opt in):</strong>';
+      for (const er of data.eligibleReg33) {
+        html += '<div class="reg-item"><div class="reg-name" style="color:#7c3aed;">&#9899; ' + escapeHtml(er.regulation) + ' — ' + escapeHtml(er.title || '') + '</div>';
+        html += '<div class="reg-reason">' + escapeHtml(er.reason || '') + '</div>';
+        if (er.missingInput) html += '<div class="reg-effect" style="color:#7c3aed;">Requires: ' + escapeHtml(er.missingInput) + '</div>';
+        html += '</div>';
+      }
+      html += '</div>';
     }
     // Checked and rejected
     if (r33.checkedAndRejected && r33.checkedAndRejected.length) {
@@ -547,10 +516,10 @@ function renderResults(data) {
   }
 
   // Layer 3
-  html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 3 — Building Design</span><span class="arrow">▼</span></div>';
+  html += '<div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>Layer 3 — Building Design</span><span class="arrow">&#9660;</span></div>';
   html += '<div class="accordion-body">';
   for (const r of data.layer3 || []) {
-    html += '<div class="reg-item"><div class="reg-name">' + (r.applies ? '✅' : '❌') + ' ' + escapeHtml(r.regulation) + ' — ' + escapeHtml(r.title || '') + '</div>';
+    html += '<div class="reg-item"><div class="reg-name">' + (r.applies ? '&#9989;' : '&#10060;') + ' ' + escapeHtml(r.regulation) + ' — ' + escapeHtml(r.title || '') + '</div>';
     html += '<div class="reg-reason">' + escapeHtml(r.reason || '') + '</div>';
     if (r.effect) html += '<div class="reg-effect">' + escapeHtml(r.effect) + '</div>';
     html += '</div>';

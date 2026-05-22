@@ -31,15 +31,40 @@ async def regulations(data: PropertyInput):
                 applicable.append(r.regulation)
         if result.layer2Reg33.triggered and result.layer2Reg33.regulation:
             applicable.append(result.layer2Reg33.regulation)
+        # Eligible Reg 33 (physical criteria met, intent flag missing)
+        eligible_reg33 = []
+        for r in result.eligibleReg33:
+            applicable.append(r.regulation)
+            eligible_reg33.append({
+                "regulation": r.regulation,
+                "title": r.title,
+                "reason": r.reason,
+                "missingInput": r.missingInput,
+            })
         for r in result.layer3:
             if r.applies:
                 applicable.append(r.regulation)
+        # Build FSI breakdown for lightweight response
+        fsi_data = None
+        if result.fsiBreakdown:
+            fb = result.fsiBreakdown
+            fsi_data = {
+                "baseFSI": fb.baseFSI.model_dump() if fb.baseFSI else None,
+                "fungibleFSI": fb.fungibleFSI.model_dump() if fb.fungibleFSI else None,
+                "govFSI": fb.govFSI.model_dump() if fb.govFSI else None,
+                "tdrCeiling": fb.tdrCeiling.model_dump() if fb.tdrCeiling else None,
+                "totalPermissible": fb.totalPermissible,
+            }
         return {
             "regulations": applicable,
             "reg33": result.layer2Reg33.regulation if result.layer2Reg33.triggered else None,
             "fsi": result.layer2Reg33.fsi if result.layer2Reg33.triggered else (
-                result.layer2Base[0].totalPermissible if result.layer2Base else None
+                result.fsiBreakdown.totalPermissible if result.fsiBreakdown else (
+                    result.layer2Base[0].totalPermissible if result.layer2Base else None
+                )
             ),
+            "fsiBreakdown": fsi_data,
+            "eligibleReg33": eligible_reg33,
             "summary": result.summary,
         }
     except RuntimeError as e:
