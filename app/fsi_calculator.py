@@ -60,6 +60,130 @@ def _lookup_row(table: list, road_width: float) -> tuple[float, float, float]:
     return last[2], last[3], last[4]
 
 
+def find_eligible_reg33(data) -> list[dict]:
+    """
+    Programmatically determine which Reg 33 clauses the property is ELIGIBLE for.
+
+    A regulation is 'eligible' when the property meets all PHYSICAL criteria
+    (road width, location, zone, plot area, owner type, reservation status)
+    but the developer hasn't checked the intent flag yet.
+
+    This is pure Python logic — no LLM involvement.
+    Returns list of dicts: [{regulation, title, reason, missingInput}, ...]
+    """
+    eligible = []
+
+    road = getattr(data, "road_width", 0) or 0
+    location = str(getattr(data, "location", "") or "").lower()
+    zone = str(getattr(data, "zone", "") or "").lower()
+    plot = getattr(data, "plot_sqm", 0) or 0
+    owner = str(getattr(data, "owner_type", "") or "").lower()
+    dp_res = getattr(data, "dp_reservation", None)
+    has_reservation = dp_res is not None and str(dp_res).strip().lower() not in ("", "none", "null")
+    prop_type = str(getattr(data, "property_type", "") or "").lower()
+
+    # Helper: is private owner?
+    is_private = owner in ("", "private") or "private" in owner
+
+    # ── 33(20B) Affordable Housing — Private Plot ──
+    # Physical: road ≥ 12m, private plot, no DP reservation
+    # Intent: ahIntent
+    if road >= 12 and is_private and not has_reservation:
+        if not getattr(data, "ah_intent", None):
+            eligible.append({
+                "regulation": "Reg 33(20B)",
+                "title": "Affordable Housing — Private Plot",
+                "reason": f"Road width {road}m ≥ 12m, private plot, no DP reservation. "
+                          "Developer can opt in by declaring affordable housing intent (FSI up to 4.0).",
+                "missingInput": "ahIntent",
+            })
+
+    # ── 33(11) Permanent Transit Camp ──
+    # Physical: road ≥ 12m, no DP reservation
+    # Intent: transitCampIntent
+    if road >= 12 and not has_reservation:
+        if not getattr(data, "transit_camp_intent", None):
+            eligible.append({
+                "regulation": "Reg 33(11)",
+                "title": "Permanent Transit Camp",
+                "reason": f"Road width {road}m ≥ 12m, no DP reservation. "
+                          "Developer can opt in by proposing PTC tenements for SRA (FSI up to 4.0).",
+                "missingInput": "transitCampIntent",
+            })
+
+    # ── 33(12A) Contravening Structures in TP Scheme ──
+    # Physical: any plot can be in a TP scheme area
+    # Intent: tpScheme
+    if not getattr(data, "tp_scheme", None):
+        eligible.append({
+            "regulation": "Reg 33(12A)",
+            "title": "Contravening Structures in TP Scheme",
+            "reason": "If plot is in a notified Town Planning Scheme area with contravening structures, "
+                      "developer can apply under Reg 33(12A) (FSI up to 4.0).",
+            "missingInput": "tpScheme",
+        })
+
+    # ── 33(13) IT Park / ITES / Data Centre ──
+    # Physical: road ≥ 12m, zone R/C/Industrial
+    # Intent: doiApproved
+    if road >= 12 and any(z in zone for z in ("r", "c", "industrial")):
+        if not getattr(data, "doi_approved", None):
+            eligible.append({
+                "regulation": "Reg 33(13)",
+                "title": "IT Park / ITES / Data Centre",
+                "reason": f"Road width {road}m ≥ 12m, zone '{zone.upper()}' is eligible. "
+                          "Requires Directorate of Industries approval (FSI up to 5.0).",
+                "missingInput": "doiApproved",
+            })
+
+    # ── 33(10) Slum Rehabilitation ──
+    # Physical: any property in a slum area
+    # Intent: slumDeclared + sraLoi
+    if not getattr(data, "slum_declared", None):
+        eligible.append({
+            "regulation": "Reg 33(10)",
+            "title": "Slum Rehabilitation (SRA)",
+            "reason": "If area is declared slum under Maharashtra Slum Areas Act and SRA issues LOI, "
+                      "slum rehabilitation scheme applies.",
+            "missingInput": "slumDeclared",
+        })
+
+    # ── 33(5) MHADA Housing ──
+    # Intent: mhadaLand
+    if not getattr(data, "mhada_land", None):
+        eligible.append({
+            "regulation": "Reg 33(5)",
+            "title": "MHADA Housing",
+            "reason": "If land is owned by MHADA, special housing scheme applies (FSI 3.0–4.0).",
+            "missingInput": "mhadaLand",
+        })
+
+    # ── 33(23) TOD — Transit Oriented Development ──
+    # Intent: todZone
+    if not getattr(data, "tod_zone", None):
+        eligible.append({
+            "regulation": "Reg 33(23)",
+            "title": "TOD — Transit Oriented Development",
+            "reason": "If plot is within 500m of a sanctioned Metro/Monorail station, "
+                      "TOD FSI applies over and above principal FSI.",
+            "missingInput": "todZone",
+        })
+
+    # ── 33(19) Commercial CBD ──
+    # Physical: no DP reservation (except parking)
+    # Intent: cbdMarked
+    if not has_reservation and not getattr(data, "cbd_marked", None):
+        eligible.append({
+            "regulation": "Reg 33(19)",
+            "title": "Commercial CBD / Commercial Zone",
+            "reason": "If plot is marked as CBD in DP or is purely commercial in R/C zone, "
+                      "additional FSI on premium (up to 5.0).",
+            "missingInput": "cbdMarked",
+        })
+
+    return eligible
+
+
 def calculate_fsi(location: str, road_width: float, property_type: str = "Residential") -> dict:
     """
     Calculate full FSI breakdown programmatically.

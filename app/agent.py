@@ -11,7 +11,7 @@ import time
 from openai import OpenAI
 
 from .core import settings
-from .fsi_calculator import calculate_fsi
+from .fsi_calculator import calculate_fsi, find_eligible_reg33
 from .prompt import DCPR_SYSTEM_PROMPT
 from .schemas import PropertyInput, RegulationAnalysis
 
@@ -69,7 +69,7 @@ def analyze_property(data: PropertyInput) -> RegulationAnalysis:
             {"role": "system", "content": DCPR_SYSTEM_PROMPT},
             {"role": "user", "content": user_msg},
         ],
-        temperature=0.1,
+        temperature=0.1,  # Low temp for deterministic regulatory reasoning
         max_tokens=4000,
         response_format={"type": "json_object"},
     )
@@ -77,8 +77,12 @@ def analyze_property(data: PropertyInput) -> RegulationAnalysis:
     raw = response.choices[0].message.content
     elapsed_ms = int((time.time() - start) * 1000)
 
-    logger.info("DCPR analysis completed in %dms", elapsed_ms)
+    logger.info("DCPR analysis completed in %dms (tokens: %d prompt + %d completion)",
+                elapsed_ms,
+                response.usage.prompt_tokens if response.usage else 0,
+                response.usage.completion_tokens if response.usage else 0)
 
+    # Parse the JSON response
     try:
         result = json.loads(raw)
         result["processingTimeMs"] = elapsed_ms
@@ -86,13 +90,20 @@ def analyze_property(data: PropertyInput) -> RegulationAnalysis:
         # ── Override FSI with programmatic calculation ──
         result = _override_fsi(result, data)
 
+        # ── Override eligible Reg 33 with programmatic checker ──
+        result["eligibleReg33"] = find_eligible_reg33(data)
+
         return RegulationAnalysis(**result)
     except (json.JSONDecodeError, Exception) as e:
         logger.error("Failed to parse LLM response: %s\nRaw: %s", e, raw[:500])
+        # Return a minimal valid response with the error
         return RegulationAnalysis(
             summary=f"Analysis failed: {e}. Raw response available in logs.",
-            layer1=[], layer2Base=[],
+            layer1=[],
+            layer2Base=[],
             layer2Reg33={"triggered": False, "reason": f"Parse error: {e}"},
-            layer3=[], missingData=[], warnings=[f"LLM response parsing failed: {e}"],
+            layer3=[],
+            missingData=[],
+            warnings=[f"LLM response parsing failed: {e}"],
             processingTimeMs=elapsed_ms,
         )
